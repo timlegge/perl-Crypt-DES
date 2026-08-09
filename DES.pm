@@ -75,8 +75,11 @@ Crypt::DES - Perl DES encryption module
 
 =head1 SYNOPSIS
 
-    use Crypt::DES;
-    
+	use Crypt::DES;
+	my $key = pack("H16", "0123456789ABCDEF");
+	my $cipher = Crypt::DES->new($key);
+	my $ciphertext = $cipher->encrypt($plaintext);
+	my $plaintext = $cipher->decrypt($ciphertext);
 
 =head1 DESCRIPTION
 
@@ -106,14 +109,14 @@ Returns the size (in bytes) of the key. Optimal size is 8 bytes.
 
 =item new
 
-	my $cipher = new Crypt::DES $key;
+	my $cipher = Crypt::DES->new($key);
 
 This creates a new Crypt::DES BlockCipher object, using $key,
 where $key is a key of C<keysize()> bytes.
 
 =item encrypt
 
-	my $cipher = new Crypt::DES $key;
+	my $cipher = Crypt::DES->new($key);
 	my $ciphertext = $cipher->encrypt($plaintext);
 
 This function encrypts $plaintext and returns the $ciphertext
@@ -121,7 +124,7 @@ where $plaintext and $ciphertext should be of C<blocksize()> bytes.
 
 =item decrypt
 
-	my $cipher = new Crypt::DES $key;
+	my $cipher = Crypt::DES->new($key);
 	my $plaintext = $cipher->decrypt($ciphertext);
 
 This function decrypts $ciphertext and returns the $plaintext
@@ -132,9 +135,11 @@ where $plaintext and $ciphertext should be of C<blocksize()> bytes.
 =head1 EXAMPLE
 
 	my $key = pack("H16", "0123456789ABCDEF");
-	my $cipher = new Crypt::DES $key;
+	my $cipher = Crypt::DES->new($key);
 	my $ciphertext = $cipher->encrypt("plaintex");	# NB - 8 bytes
 	print unpack("H16", $ciphertext), "\n";
+	my $plaintext = $cipher->decrypt($ciphertext);
+	print $plaintext, "\n";
 
 =head1 NOTES
 
