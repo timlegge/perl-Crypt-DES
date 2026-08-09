@@ -89,8 +89,11 @@ which has the following methods
 =over 4
 
 =item blocksize
+
 =item keysize
+
 =item encrypt
+
 =item decrypt
 
 =back
