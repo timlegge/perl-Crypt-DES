@@ -1,0 +1,9 @@
+Crypt-DES-*
+MYMETA.*
+Makefile
+DES.bs
+DES.c
+DES.o
+_des.o
+blib/
+pm_to_blib
