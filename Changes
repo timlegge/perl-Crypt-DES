@@ -1,5 +1,22 @@
 Revision history for Crypt-DES
 
+2.09  2026-08-10
+    [Significant Changes since 2.08]
+    - Essentially 2.08-TRIAL with minor documentation and test updates
+    - Add a Security Considerations section to the pod
+    - Clarify module recommendations
+    - Move new Module::Whatever to Module::Whatever->new() in pod and tests
+
+    [Detailed Changes]
+    - 6d8a719 Increment the version for a release
+    - 8aa5583 Update .gitignore
+    - e4255e8 Update README
+    - bfc70b5 Add a Security Considerations section and clarifiy recommendations
+    - 6f3c622 Modernize module new() in tests
+    - 061b73a Fix over item back pod with blank lines
+    - cefb17d Modernize new() calling and fix missing SYNOPSIS
+    - 40eb31b Add a Changes file
+
 2.08  2026-08-08
 
     [Significant Changes since 2.07]
