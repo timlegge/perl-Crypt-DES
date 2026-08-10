@@ -135,6 +135,14 @@ where $plaintext and $ciphertext should be of C<blocksize()> bytes.
 
 =back
 
+=head1 Security Considerations
+
+This module is not deprecated as there may still be a reason to
+encrypt and decrypt using DES. However, DES is known to be weak.
+In 2026 a standard laptop can brute-force a DES key in a few
+days. B<DO NOT use DES (or this module) with any expectation of
+security>.
+
 =head1 EXAMPLE
 
 	my $key = pack("H16", "0123456789ABCDEF");
@@ -152,11 +160,14 @@ please use Crypt::CBC in conjunction with this module.  See the
 Crypt::CBC documentation for proper syntax and use.
 
 Also note that the DES algorithm is, by today's standard, weak 
-encryption.  Crypt::Blowfish is highly recommended if you're
-interested in using strong encryption and a faster algorithm. 
+encryption.  CryptX (Crypt::Cipher::AES) is recommended if you
+want to replace Crypt::DES in a Crypt::CBC use case.  Otherwise,
+replacing it with something like Crypt::AuthEnc::GCM would be
+recommended.
 
 =head1 SEE ALSO
 
+Crypt::AuthEnc::GCM
 Crypt::Blowfish
 Crypt::IDEA
 
@@ -176,5 +187,8 @@ distribution is copyright of W3Works, LLC.
 
 This single-algorithm package and cross-platform code is 
 maintained by Dave Paris <amused@pobox.com>.
+
+Timothy Legge <timlegge@gmail.com> started maintaining
+this module as of version 2.08.
 
 =cut
